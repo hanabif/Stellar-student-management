@@ -27,9 +27,12 @@ pub enum DataKey {
     Student(u64),
     StudentPayments(u64),
     StudentCount,
+    Teacher(Address),
+    ClassFee(Class),
+    IsPaused,
 }
 
-#[derive(Clone)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 #[contracttype]
 pub enum Class {
     Grade,

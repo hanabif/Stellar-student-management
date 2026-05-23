@@ -25,3 +25,19 @@ pub struct StudentRemovedEvent {
     #[topic]
     pub student_id: u64,
 }
+
+#[contractevent]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct TeacherSetEvent {
+    #[topic]
+    pub teacher: Address,
+    pub is_authorized: bool,
+}
+
+#[contractevent]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct FeeUpdatedEvent {
+    #[topic]
+    pub class: Class,
+    pub new_fee: i128,
+}
