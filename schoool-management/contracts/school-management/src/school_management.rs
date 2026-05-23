@@ -142,4 +142,11 @@ impl SchoolManagement {
         }
         .publish(env);
     }
+
+    pub fn get_payment_history(env: &Env, student_id: u64) -> Vec<Payment> {
+        env.storage()
+            .persistent()
+            .get(&DataKey::StudentPayments(student_id))
+            .unwrap_or(Vec::new(env))
+    }
 }
