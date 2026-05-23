@@ -32,7 +32,7 @@ pub enum DataKey {
     IsPaused,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Debug, Copy, PartialEq, Eq)]
 #[contracttype]
 pub enum Class {
     Grade,
