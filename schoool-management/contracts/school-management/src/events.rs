@@ -18,3 +18,10 @@ pub struct StudentClassUpdatedEvent {
     pub old_class: Class,
     pub new_class: Class,
 }
+
+#[contractevent]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct StudentRemovedEvent {
+    #[topic]
+    pub student_id: u64,
+}

@@ -4,7 +4,7 @@ use soroban_sdk::{contract, contractimpl, token, Address, Env, String, Vec};
 
 use crate::{
     error::ContractError,
-    events::{PaymentEvent, StudentClassUpdatedEvent},
+    events::{PaymentEvent, StudentClassUpdatedEvent, StudentRemovedEvent},
     storage::{Class, DataKey, Payment, StudentDetails},
 };
 
@@ -148,5 +148,23 @@ impl SchoolManagement {
             .persistent()
             .get(&DataKey::StudentPayments(student_id))
             .unwrap_or(Vec::new(env))
+    }
+
+    pub fn remove_student(env: &Env, student_id: u64) -> Result<(), ContractError> {
+        let admin: Address = env.storage().instance().get(&DataKey::Admin).unwrap();
+        admin.require_auth();
+
+        if !env.storage().persistent().has(&DataKey::Student(student_id)) {
+            return Err(ContractError::StudentNotFound);
+        }
+
+        env.storage().persistent().remove(&DataKey::Student(student_id));
+        env.storage()
+            .persistent()
+            .remove(&DataKey::StudentPayments(student_id));
+
+        StudentRemovedEvent { student_id }.publish(env);
+
+        Ok(())
     }
 }
