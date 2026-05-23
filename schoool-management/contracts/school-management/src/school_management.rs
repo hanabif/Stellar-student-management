@@ -4,7 +4,7 @@ use soroban_sdk::{contract, contractimpl, token, Address, Env, String, Vec};
 
 use crate::{
     error::ContractError,
-    events::PaymentEvent,
+    events::{PaymentEvent, StudentClassUpdatedEvent},
     storage::{Class, DataKey, Payment, StudentDetails},
 };
 
@@ -121,5 +121,25 @@ impl SchoolManagement {
         .publish(env);
 
         Ok(())
+    }
+
+    pub fn update_student_class(env: &Env, student_id: u64, new_class: Class) {
+        let admin: Address = env.storage().instance().get(&DataKey::Admin).unwrap();
+        admin.require_auth();
+
+        let mut student: StudentDetails = Self::get_student(env, student_id);
+        let old_class = student.class_name.clone();
+        student.class_name = new_class.clone();
+
+        env.storage()
+            .persistent()
+            .set(&DataKey::Student(student_id), &student);
+
+        StudentClassUpdatedEvent {
+            student_id,
+            old_class,
+            new_class,
+        }
+        .publish(env);
     }
 }
